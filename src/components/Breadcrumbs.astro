@@ -1,0 +1,38 @@
+---
+import JsonLd from "./JsonLd.astro";
+import { site } from "@data/site";
+
+type Crumb = {
+  label: string;
+  href: string;
+};
+
+const { items = [] } = Astro.props as { items: Crumb[] };
+const crumbs = [{ label: "首页", href: "/" }, ...items];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: crumbs.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.label,
+    item: new URL(item.href, site.url).toString()
+  }))
+};
+---
+
+<nav class="container pt-5 text-sm text-slate-600" aria-label="面包屑导航">
+  <ol class="flex flex-wrap gap-2">
+    {crumbs.map((item, index) => (
+      <li class="flex items-center gap-2">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {index === crumbs.length - 1 ? (
+          <span aria-current="page" class="text-slate-900">{item.label}</span>
+        ) : (
+          <a href={item.href}>{item.label}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<JsonLd data={jsonLd} />

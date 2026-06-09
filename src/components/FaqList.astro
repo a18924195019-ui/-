@@ -1,0 +1,28 @@
+---
+import type { FaqItem } from "@data/site";
+import JsonLd from "./JsonLd.astro";
+
+const { faqs, includeJsonLd = true } = Astro.props as { faqs: FaqItem[]; includeJsonLd?: boolean };
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer
+    }
+  }))
+};
+---
+
+<div class="grid gap-4">
+  {faqs.map((faq) => (
+    <article class="rounded-md border border-line bg-white p-5">
+      <h3>{faq.question}</h3>
+      <p class="mt-2">{faq.answer}</p>
+    </article>
+  ))}
+</div>
+{includeJsonLd && <JsonLd data={faqJsonLd} />}

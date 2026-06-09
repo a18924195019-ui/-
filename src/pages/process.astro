@@ -1,0 +1,63 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import DataTable from "@components/DataTable.astro";
+import InquiryCta from "@components/InquiryCta.astro";
+import { processSteps } from "@data/site";
+
+const title = "工作服定制流程｜sozealo";
+const description = "了解 sozealo 工作服定制流程：需求沟通、方案报价、设计打样、批量生产、验收交付，以及每一步需要准备的资料。";
+---
+
+<BaseLayout title={title} description={description} canonical="/process">
+  <Breadcrumbs items={[{ label: "定制流程", href: "/process" }]} />
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Customization process</p>
+      <h1 class="mt-3">工作服定制流程</h1>
+      <p class="answer-box mt-6">工作服定制通常从数量、品类、预算、LOGO 和交付日期开始确认，再进入报价、打样和批量生产。sozealo 建议企业客户在下单前明确尺码比例、面料克重、工艺位置和验收标准，以减少返工和交期风险。</p>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="steps-title">
+    <div class="container">
+      <h2 id="steps-title">5 个主要步骤</h2>
+      <div class="mt-6 grid gap-4">
+        {processSteps.map(([name, text], index) => (
+          <article class="rounded-md border border-line bg-white p-5">
+            <h3>{index + 1}. {name}</h3>
+            <p class="mt-2">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="materials-title">
+    <div class="container grid gap-8">
+      <h2 id="materials-title">下单前需要准备的资料</h2>
+      <DataTable
+        caption="工作服定制资料准备表"
+        headers={["资料", "建议内容", "影响"]}
+        rows={[
+          ["品类与数量", "例如 Polo衫 300 件、T恤 800 件、冲锋衣 150 件", "决定面料采购、报价和生产排期"],
+          ["尺码比例", "S-4XL 数量，或员工身高体重表", "影响裁剪和补单风险"],
+          ["LOGO 文件", "AI、CDR、SVG 或高清 PNG", "影响刺绣制版和印花清晰度"],
+          ["工艺位置", "左胸、袖口、背部、领标、下摆织唛", "影响单价、工期和样衣确认"],
+          ["交付日期", "期望到货日期与是否分批交付", "影响排产和物流方案"]
+        ]}
+      />
+      <DataTable
+        caption="常见风险控制表"
+        headers={["风险", "建议做法", "适用订单"]}
+        rows={[
+          ["尺码不准", "先收集员工尺码或安排试穿", "100 件以上企业订单"],
+          ["LOGO 偏色", "确认 Pantone 色号或色卡样", "品牌色要求严格的订单"],
+          ["交期紧张", "先确认现货面料和工艺排期", "活动、展会、赛事订单"],
+          ["工艺返工", "大货前确认工艺样或样衣", "刺绣、多色印花、胶章订单"]
+        ]}
+      />
+    </div>
+  </section>
+  <InquiryCta />
+</BaseLayout>

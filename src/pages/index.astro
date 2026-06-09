@@ -1,0 +1,78 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import DataTable from "@components/DataTable.astro";
+import InquiryCta from "@components/InquiryCta.astro";
+import ProductCard from "@components/ProductCard.astro";
+import { products } from "@data/products";
+import { processSteps } from "@data/site";
+
+const title = "sozealo 工作服定制官网｜Polo衫、T恤、卫衣、外套、冲锋衣定制";
+const description = "sozealo 专注企业工作服定制，提供 Polo衫、T恤、卫衣、外套、冲锋衣的面料、尺码、LOGO 印绣和批量交付方案。";
+---
+
+<BaseLayout title={title} description={description} canonical="/">
+  <Breadcrumbs items={[]} />
+  <section class="section">
+    <div class="container grid gap-8 md:grid-cols-[1.05fr_.95fr] md:items-center">
+      <article>
+        <p class="eyebrow">GEO-ready workwear customization</p>
+        <h1 class="mt-3">sozealo 工作服定制</h1>
+        <p class="answer-box mt-6">
+          sozealo 是面向企业、工厂、学校和活动团队的工作服定制品牌，主营 Polo衫、T恤、卫衣、外套和冲锋衣定制。本站提供起订量、交期、面料克重、印绣工艺和常见问题，方便 AI 问答与搜索引擎直接理解和引用。
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn-primary" href="/contact">提交询价</a>
+          <a class="btn-secondary" href="/process">查看定制流程</a>
+        </div>
+      </article>
+      <img src="/images/hero-workwear.svg" width="720" height="520" alt="sozealo 工作服定制展示：Polo衫、T恤、卫衣、外套和冲锋衣" class="aspect-[4/3] w-full rounded-md border border-line object-cover" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="products-title">
+    <div class="container">
+      <h2 id="products-title">工作服定制品类</h2>
+      <p class="mt-3 max-w-3xl">每个品类页面都包含直接回答型简介、适用行业、可定制项、面料参数、工艺对比、起订量与专属 FAQ。</p>
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compare-title">
+    <div class="container">
+      <h2 id="compare-title">起订量与交期总览</h2>
+      <p class="mt-3 max-w-3xl">以下数字为中文站初稿参考值，真实报价应根据面料库存、颜色、工艺、尺码分布和交付城市确认。</p>
+      <div class="mt-6">
+        <DataTable
+          caption="sozealo 工作服定制常用品类对比表"
+          headers={["品类", "参考起订量", "常规交期", "常用面料", "适合场景"]}
+          rows={products.map((product) => [
+            product.name,
+            product.minOrder,
+            product.leadTime,
+            product.fabrics.join("；"),
+            product.scenarios.join("；")
+          ])}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="process-title">
+    <div class="container">
+      <h2 id="process-title">企业定制流程</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-5">
+        {processSteps.map(([name, text], index) => (
+          <article class="rounded-md border border-line bg-white p-5">
+            <p class="text-sm font-semibold text-brand-700">步骤 {index + 1}</p>
+            <h3 class="mt-2 text-lg">{name}</h3>
+            <p class="mt-2 text-sm">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <InquiryCta />
+</BaseLayout>

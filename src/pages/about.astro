@@ -1,0 +1,62 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import DataTable from "@components/DataTable.astro";
+import InquiryCta from "@components/InquiryCta.astro";
+import { site } from "@data/site";
+
+const title = "关于 sozealo｜工作服定制品牌";
+const description = "sozealo 专注工作服定制，服务企业、工厂、学校和活动团队，提供品类选择、面料建议、LOGO 工艺和批量交付。";
+---
+
+<BaseLayout title={title} description={description} canonical="/about">
+  <Breadcrumbs items={[{ label: "关于我们", href: "/about" }]} />
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">About sozealo</p>
+      <h1 class="mt-3">关于 sozealo</h1>
+      <p class="answer-box mt-6">sozealo 是专注工作服定制的品牌，面向企业、工厂、学校、园区和活动团队提供团体服装方案。品牌核心服务包括 Polo衫定制、T恤定制、卫衣定制、外套定制和冲锋衣定制，重点解决统一着装、品牌识别、岗位功能和批量交付问题。</p>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="service-title">
+    <div class="container grid gap-8 md:grid-cols-2">
+      <article>
+        <h2 id="service-title">服务范围</h2>
+        <ul class="prose-list mt-5">
+          <li>企业工作服：办公室、外勤、园区、门店和客服团队。</li>
+          <li>活动团队服：展会、赛事、志愿者、团建和品牌活动。</li>
+          <li>行业工装：物业、物流、制造、教育培训和工程服务。</li>
+          <li>品牌识别：LOGO 刺绣、丝网印、热转印、织唛、胶章和包装。</li>
+        </ul>
+      </article>
+      <article>
+        <h2>品牌信息</h2>
+        <dl class="mt-5 grid gap-3">
+          <div class="rounded-md border border-line bg-white p-4"><dt class="font-semibold">品牌名</dt><dd>{site.name}</dd></div>
+          <div class="rounded-md border border-line bg-white p-4"><dt class="font-semibold">联系方式</dt><dd>{site.email} / {site.phone}</dd></div>
+          <div class="rounded-md border border-line bg-white p-4"><dt class="font-semibold">服务区域</dt><dd>{site.areaServed.join("、")}</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="capability-title">
+    <div class="container">
+      <h2 id="capability-title">可交付能力</h2>
+      <div class="mt-6">
+        <DataTable
+          caption="sozealo 工作服定制能力表"
+          headers={["能力", "说明", "客户需要提供"]}
+          rows={[
+            ["品类方案", "Polo衫、T恤、卫衣、外套、冲锋衣", "使用场景、数量、预算"],
+            ["面料建议", "按季节、岗位和洗涤频率选择克重与材质", "穿着环境、是否户外、是否高频清洗"],
+            ["LOGO 工艺", "刺绣、丝网印、热转印、织唛、胶章", "LOGO 文件、位置、颜色标准"],
+            ["批量交付", "按尺码、部门、门店或城市分装", "分发清单和到货时间"]
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+  <InquiryCta />
+</BaseLayout>

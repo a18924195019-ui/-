@@ -1,0 +1,117 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import DataTable from "@components/DataTable.astro";
+import FaqList from "@components/FaqList.astro";
+import InquiryCta from "@components/InquiryCta.astro";
+import JsonLd from "@components/JsonLd.astro";
+import { products } from "@data/products";
+import { site } from "@data/site";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product }
+  }));
+}
+
+const { product } = Astro.props;
+const productUrl = new URL(`/products/${product.slug}`, site.url).toString();
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  brand: {
+    "@type": "Brand",
+    name: site.name
+  },
+  image: new URL(product.image, site.url).toString(),
+  description: product.description,
+  category: "工作服定制",
+  additionalProperty: [
+    { "@type": "PropertyValue", name: "参考起订量", value: product.minOrder },
+    { "@type": "PropertyValue", name: "常规交期", value: product.leadTime },
+    { "@type": "PropertyValue", name: "可定制项", value: product.customization.join("、") },
+    { "@type": "PropertyValue", name: "常用面料", value: product.fabrics.join("、") }
+  ],
+  offers: {
+    "@type": "Offer",
+    url: productUrl,
+    priceCurrency: "CNY",
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    description: "按数量、面料、工艺和交期单独报价"
+  }
+};
+---
+
+<BaseLayout title={`${product.title}｜sozealo`} description={product.description} canonical={`/products/${product.slug}`} ogImage={product.image}>
+  <Breadcrumbs items={[{ label: product.name, href: `/products/${product.slug}` }]} />
+  <JsonLd data={productJsonLd} />
+  <section class="section">
+    <div class="container grid gap-8 md:grid-cols-[1.05fr_.95fr] md:items-start">
+      <article>
+        <p class="eyebrow">sozealo 产品页</p>
+        <h1 class="mt-3">{product.title}</h1>
+        <p class="answer-box mt-6">{product.directAnswer}</p>
+        <dl class="mt-6 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-md border border-line p-4">
+            <dt class="font-semibold">参考起订量</dt>
+            <dd class="mt-1 text-slate-700">{product.minOrder}</dd>
+          </div>
+          <div class="rounded-md border border-line p-4">
+            <dt class="font-semibold">常规交期</dt>
+            <dd class="mt-1 text-slate-700">{product.leadTime}</dd>
+          </div>
+        </dl>
+      </article>
+      <img src={product.image} width="720" height="520" alt={product.imageAlt} class="aspect-[4/3] w-full rounded-md border border-line object-cover" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="scenarios-title">
+    <div class="container grid gap-8 md:grid-cols-2">
+      <article>
+        <h2 id="scenarios-title">适用场景与行业</h2>
+        <ul class="prose-list mt-5">
+          {product.scenarios.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+      <article>
+        <h2>可定制项</h2>
+        <ul class="prose-list mt-5">
+          {product.customization.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="spec-title">
+    <div class="container grid gap-8">
+      <h2 id="spec-title">{product.shortName}面料、工艺与交期规格</h2>
+      <DataTable caption={`${product.name}面料参数表`} headers={["面料", "常用克重", "特点", "推荐用途"]} rows={product.fabricRows} />
+      <DataTable caption={`${product.name}印绣工艺对比表`} headers={["工艺", "适用内容", "说明"]} rows={product.craftRows} />
+      <DataTable caption={`${product.name}起订量与交期表`} headers={["数量区间", "适用情况", "参考交期"]} rows={product.orderRows} />
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="industry-title">
+    <div class="container">
+      <h2 id="industry-title">适用行业清单</h2>
+      <p class="mt-3 max-w-3xl">{product.name}常用于以下行业。若行业涉及户外、夜间、食品、电子车间或高频洗涤，应额外确认功能面料和洗涤标准。</p>
+      <ul class="prose-list mt-5 md:grid-cols-3">
+        {product.industries.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <h2 id="faq-title">{product.name}常见问题</h2>
+      <div class="mt-6">
+        <FaqList faqs={product.faqs} />
+      </div>
+    </div>
+  </section>
+  <InquiryCta title={`需要${product.name}报价？`} body={`发送${product.shortName}数量、尺码、LOGO、面料偏好和交付日期，sozealo 可按 ${product.minOrder} 与 ${product.leadTime} 的参考范围给出方案。`} />
+</BaseLayout>

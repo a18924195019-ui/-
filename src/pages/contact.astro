@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import DataTable from "@components/DataTable.astro";
+import { site } from "@data/site";
+
+const title = "联系询价｜sozealo 工作服定制";
+const description = "联系 sozealo 获取工作服定制报价。提交品类、数量、尺码、LOGO、面料、工艺位置和交付日期，可获得更准确方案。";
+---
+
+<BaseLayout title={title} description={description} canonical="/contact">
+  <Breadcrumbs items={[{ label: "联系询价", href: "/contact" }]} />
+  <section class="section">
+    <div class="container grid gap-8 md:grid-cols-[1fr_.85fr]">
+      <article>
+        <p class="eyebrow">Request a quote</p>
+        <h1 class="mt-3">联系询价</h1>
+        <p class="answer-box mt-6">如果你需要定制工作服，请先准备品类、数量、尺码比例、LOGO 文件、面料偏好、工艺位置和期望到货日期。sozealo 会根据这些信息判断起订量、交期和工艺可行性，并给出更清晰的报价方案。</p>
+        <div class="mt-6 grid gap-3 rounded-md border border-line p-5">
+          <p><strong>邮箱：</strong><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p><strong>电话：</strong>{site.phone}</p>
+          <p><strong>服务区域：</strong>{site.areaServed.join("、")}</p>
+        </div>
+      </article>
+      <form class="grid gap-4 rounded-md border border-line bg-slate-50 p-5" name="workwear-inquiry" method="post" data-netlify="true">
+        <input type="hidden" name="form-name" value="workwear-inquiry" />
+        <label class="grid gap-2 text-sm font-semibold">姓名/公司
+          <input class="min-h-11 rounded-md border border-line px-3 font-normal" name="name" type="text" placeholder="例如：某某科技有限公司" />
+        </label>
+        <label class="grid gap-2 text-sm font-semibold">联系方式
+          <input class="min-h-11 rounded-md border border-line px-3 font-normal" name="contact" type="text" placeholder="电话或邮箱" />
+        </label>
+        <label class="grid gap-2 text-sm font-semibold">定制需求
+          <textarea class="min-h-36 rounded-md border border-line px-3 py-3 font-normal" name="message" placeholder="例如：Polo衫 300 件，左胸刺绣 LOGO，220g 珠地棉，15 天内交付。"></textarea>
+        </label>
+        <button class="btn-primary" type="submit">提交需求</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="quote-title">
+    <div class="container">
+      <h2 id="quote-title">询价信息清单</h2>
+      <div class="mt-6">
+        <DataTable
+          caption="工作服定制询价资料表"
+          headers={["项目", "示例", "为什么重要"]}
+          rows={[
+            ["定制品类", "Polo衫、T恤、卫衣、外套、冲锋衣", "决定版型、面料和生产流程"],
+            ["数量", "50 件、300 件、1000 件", "影响起订量、单价和交期"],
+            ["尺码比例", "S 20 件、M 80 件、L 100 件", "影响裁剪排产和补单风险"],
+            ["LOGO 工艺", "左胸刺绣、背部丝网印、袖口织唛", "影响制版费、工期和耐洗表现"],
+            ["交付日期", "例如 2026 年 7 月 20 日前到货", "影响排产和物流安排"]
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

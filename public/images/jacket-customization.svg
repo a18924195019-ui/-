@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" role="img" aria-label="企业外套定制示意图">
+  <rect width="720" height="520" fill="#eef2f5"/><rect x="70" y="55" width="580" height="410" rx="14" fill="#fff" stroke="#dbe3e0"/>
+  <path d="M250 110h220l70 150-70 28-28-72v198H278V216l-28 72-70-28z" fill="#374151"/>
+  <path d="M360 112v302" stroke="#fff" stroke-width="10"/><rect x="282" y="230" width="90" height="44" rx="6" fill="#fff"/>
+  <text x="298" y="258" font-family="Arial" font-size="18" font-weight="700" fill="#374151">LOGO</text>
+  <text x="85" y="425" font-family="Arial" font-size="26" font-weight="700" fill="#172321">外套定制 · 100件起 · 15-25个工作日</text>
+</svg>

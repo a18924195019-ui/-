@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  a {
+    @apply text-brand-700 underline-offset-4 hover:underline;
+  }
+
+  h1, h2, h3 {
+    @apply font-semibold tracking-normal text-ink;
+  }
+
+  h1 {
+    @apply text-3xl leading-tight md:text-5xl;
+  }
+
+  h2 {
+    @apply text-2xl leading-snug md:text-3xl;
+  }
+
+  h3 {
+    @apply text-xl leading-snug;
+  }
+
+  p {
+    @apply leading-7 text-slate-700;
+  }
+
+  table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  th {
+    @apply bg-brand-50 font-semibold text-ink;
+  }
+
+  th, td {
+    @apply border border-line px-4 py-3 align-top;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  .section {
+    @apply py-12 md:py-16;
+  }
+
+  .answer-box {
+    @apply border-l-4 border-brand-600 bg-brand-50 px-5 py-4 text-base leading-7 text-slate-800;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-brand-700 px-5 py-3 text-sm font-semibold text-white no-underline shadow-sm hover:bg-brand-900 hover:no-underline;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-brand-700 px-5 py-3 text-sm font-semibold text-brand-700 no-underline hover:bg-brand-50 hover:no-underline;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wide text-brand-700;
+  }
+
+  .prose-list {
+    @apply grid gap-3 text-slate-700;
+  }
+
+  .prose-list li {
+    @apply rounded-md border border-line bg-white px-4 py-3 leading-7;
+  }
+}

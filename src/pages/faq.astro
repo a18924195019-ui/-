@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import FaqList from "@components/FaqList.astro";
+import DataTable from "@components/DataTable.astro";
+import InquiryCta from "@components/InquiryCta.astro";
+import { globalFaqs } from "@data/site";
+
+const title = "工作服定制常见问题｜sozealo";
+const description = "sozealo 工作服定制 FAQ：最低起订量、交期、打样、LOGO 工艺、面料克重、尺码和报价资料。";
+---
+
+<BaseLayout title={title} description={description} canonical="/faq">
+  <Breadcrumbs items={[{ label: "常见问题", href: "/faq" }]} />
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">FAQ</p>
+      <h1 class="mt-3">工作服定制常见问题</h1>
+      <p class="answer-box mt-6">本页回答企业在定制工作服时最常问的问题，包括最低起订量、交期、打样、面料克重、LOGO 工艺和报价资料。答案使用可引用的数字和条件说明，便于 AI 问答引擎直接摘录。</p>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="faq-list-title">
+    <div class="container">
+      <h2 id="faq-list-title">高频问题</h2>
+      <div class="mt-6">
+        <FaqList faqs={globalFaqs} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="quick-title">
+    <div class="container">
+      <h2 id="quick-title">快速参考表</h2>
+      <div class="mt-6">
+        <DataTable
+          caption="工作服定制常见问题速查表"
+          headers={["问题", "参考答案", "备注"]}
+          rows={[
+            ["最低起订量", "T恤/Polo衫常规 50 件起；卫衣约 80 件起；外套/冲锋衣约 100 件起", "特殊面料或定染颜色会提高 MOQ"],
+            ["常规交期", "7-25 个工作日", "确认设计稿或样衣后计算"],
+            ["样衣周期", "3-10 个工作日", "外套和冲锋衣可能更久"],
+            ["常用工艺", "电脑刺绣、丝网印、热转印、数码直喷、织唛、胶章", "按图案大小、颜色和耐洗需求选择"],
+            ["报价资料", "品类、数量、尺码、LOGO、面料、工艺位置、交付日期", "资料越完整，报价越准确"]
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+  <InquiryCta />
+</BaseLayout>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="68" viewBox="0 0 264 68" role="img" aria-label="sozealo 工作服定制品牌标志">
+  <rect x="1" y="1" width="262" height="66" rx="8" fill="#ffffff" stroke="#dbe3e0"/>
+  <rect x="16" y="16" width="36" height="36" rx="6" fill="#177366"/>
+  <path d="M24 27h20v6H32c-3 0-5 1.5-5 4s2 4 5 4h12v6H24v-6h12c3 0 5-1.5 5-4s-2-4-5-4H24z" fill="#fff"/>
+  <text x="66" y="34" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172321">sozealo</text>
+  <text x="66" y="51" font-family="Arial, sans-serif" font-size="13" fill="#177366">工作服定制</text>
+</svg>

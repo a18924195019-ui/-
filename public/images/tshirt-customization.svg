@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" role="img" aria-label="企业T恤定制示意图">
+  <rect width="720" height="520" fill="#f8fafc"/><rect x="70" y="55" width="580" height="410" rx="14" fill="#fff" stroke="#dbe3e0"/>
+  <path d="M230 125 360 72l130 53 70 125-78 34-38-74v205H276V210l-38 74-78-34z" fill="#2f6f9f"/>
+  <circle cx="360" cy="146" r="36" fill="#fff"/><rect x="292" y="245" width="136" height="70" rx="8" fill="#fff"/>
+  <text x="315" y="288" font-family="Arial" font-size="24" font-weight="700" fill="#2f6f9f">TEAM</text>
+  <text x="85" y="425" font-family="Arial" font-size="26" font-weight="700" fill="#172321">T恤定制 · 50件起 · 7-12个工作日</text>
+</svg>

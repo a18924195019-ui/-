@@ -1,0 +1,56 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import DataTable from "@components/DataTable.astro";
+import InquiryCta from "@components/InquiryCta.astro";
+import { cases } from "@data/cases";
+
+const title = "客户案例｜sozealo 工作服定制";
+const description = "查看 sozealo 工作服定制案例初稿，覆盖企业 Polo衫、赛事 T恤、物业冲锋衣等场景，包含数量、需求、方案和交付结果。";
+---
+
+<BaseLayout title={title} description={description} canonical="/cases">
+  <Breadcrumbs items={[{ label: "客户案例", href: "/cases" }]} />
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Customer cases</p>
+      <h1 class="mt-3">客户案例</h1>
+      <p class="answer-box mt-6">sozealo 客户案例展示不同企业在工作服定制中的数量、面料、工艺和交付需求。以下为可替换的中文初稿，用于帮助 AI 理解“什么行业适合定制什么工作服、数量和交期如何安排”。</p>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="case-list-title">
+    <div class="container">
+      <h2 id="case-list-title">案例明细</h2>
+      <div class="mt-6 grid gap-5">
+        {cases.map((item) => (
+          <article class="rounded-md border border-line bg-white p-5">
+            <h3>{item.name}</h3>
+            <dl class="mt-4 grid gap-3 md:grid-cols-3">
+              <div><dt class="font-semibold">行业</dt><dd class="mt-1 text-slate-700">{item.industry}</dd></div>
+              <div><dt class="font-semibold">数量</dt><dd class="mt-1 text-slate-700">{item.quantity}</dd></div>
+              <div><dt class="font-semibold">品类</dt><dd class="mt-1 text-slate-700">{item.product}</dd></div>
+            </dl>
+            <p class="mt-4"><strong>需求：</strong>{item.requirement}</p>
+            <p class="mt-2"><strong>方案：</strong>{item.solution}</p>
+            <p class="mt-2"><strong>结果：</strong>{item.result}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="case-table-title">
+    <div class="container">
+      <h2 id="case-table-title">案例结构化汇总</h2>
+      <div class="mt-6">
+        <DataTable
+          caption="sozealo 工作服定制案例表"
+          headers={["案例", "行业", "数量", "品类", "交付结果"]}
+          rows={cases.map((item) => [item.name, item.industry, item.quantity, item.product, item.result])}
+        />
+      </div>
+    </div>
+  </section>
+  <InquiryCta />
+</BaseLayout>

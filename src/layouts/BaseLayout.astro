@@ -1,0 +1,72 @@
+---
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import JsonLd from "@components/JsonLd.astro";
+import { site } from "@data/site";
+import "../styles.css";
+
+type Props = {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+};
+
+const { title, description, canonical = Astro.url.pathname, ogImage = "/images/og-workwear.svg" } = Astro.props as Props;
+const canonicalUrl = new URL(canonical, site.url).toString();
+const imageUrl = new URL(ogImage, site.url).toString();
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: site.logo,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "CN",
+    addressLocality: site.address
+  },
+  areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: site.phone,
+    email: site.email,
+    availableLanguage: ["zh-CN"]
+  }
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="sozealo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="icon" href="/favicon.svg" />
+    <JsonLd data={organizationJsonLd} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

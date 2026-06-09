@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="sozealo 工作服定制展示图">
+  <rect width="960" height="720" fill="#eef7f5"/>
+  <rect x="80" y="80" width="800" height="560" rx="16" fill="#fff" stroke="#dbe3e0"/>
+  <text x="110" y="135" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#172321">sozealo workwear customization</text>
+  <text x="110" y="172" font-family="Arial, sans-serif" font-size="22" fill="#177366">Polo衫 · T恤 · 卫衣 · 外套 · 冲锋衣</text>
+  <g transform="translate(115 230)">
+    <rect width="130" height="230" rx="16" fill="#d7ebe6" stroke="#177366"/>
+    <path d="M25 30 65 12l40 18v160H25z" fill="#177366"/>
+    <path d="M52 22h26l-13 24z" fill="#fff"/>
+    <text x="27" y="215" font-family="Arial, sans-serif" font-size="18" fill="#172321">Polo衫</text>
+  </g>
+  <g transform="translate(275 230)">
+    <rect width="130" height="230" rx="16" fill="#f8fafc" stroke="#dbe3e0"/>
+    <path d="M28 28 65 10l37 18 18 52-24 8-10-28v130H44V60L34 88l-24-8z" fill="#2f6f9f"/>
+    <text x="42" y="215" font-family="Arial, sans-serif" font-size="18" fill="#172321">T恤</text>
+  </g>
+  <g transform="translate(435 230)">
+    <rect width="130" height="230" rx="16" fill="#f8fafc" stroke="#dbe3e0"/>
+    <path d="M38 38c5-22 49-22 54 0l24 52-22 10-12-28v118H48V72l-12 28-22-10z" fill="#7a6a4f"/>
+    <path d="M47 39c11 17 45 17 56 0" fill="none" stroke="#fff" stroke-width="8"/>
+    <text x="42" y="215" font-family="Arial, sans-serif" font-size="18" fill="#172321">卫衣</text>
+  </g>
+  <g transform="translate(595 230)">
+    <rect width="130" height="230" rx="16" fill="#f8fafc" stroke="#dbe3e0"/>
+    <path d="M34 28h62l22 62-22 8-8-24v116H42V74l-8 24-22-8z" fill="#374151"/>
+    <path d="M65 30v160" stroke="#fff" stroke-width="6"/>
+    <text x="42" y="215" font-family="Arial, sans-serif" font-size="18" fill="#172321">外套</text>
+  </g>
+  <g transform="translate(755 230)">
+    <rect width="130" height="230" rx="16" fill="#f8fafc" stroke="#dbe3e0"/>
+    <path d="M34 44c4-28 58-28 62 0l22 58-22 8-8-28v108H42V82l-8 28-22-8z" fill="#d24b36"/>
+    <path d="M48 52c10 12 44 12 54 0" fill="none" stroke="#fff" stroke-width="7"/>
+    <text x="32" y="215" font-family="Arial, sans-serif" font-size="18" fill="#172321">冲锋衣</text>
+  </g>
+  <rect x="110" y="555" width="740" height="52" rx="8" fill="#123b39"/>
+  <text x="135" y="588" font-family="Arial, sans-serif" font-size="21" fill="#ffffff">起订量、面料克重、印绣工艺、交期和 FAQ 均可被静态 HTML 读取</text>
+</svg>
